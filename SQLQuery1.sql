@@ -1,9 +1,9 @@
---this i commet
+--this i commit
 
 /*
 Multi
 line 
-commet
+commit
 */
 
 /*
