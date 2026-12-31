@@ -669,6 +669,90 @@ on employee(emplname)
 
 drop index index_name on employee
 
+/*
+
+Normalization in SQL (Simple Explanation):
+What is Normalization?
+Normalization is the process of organizing data in a database to avoid duplication and make the data easier to manage.
+
+In simple words, normalization means dividing large tables into smaller related tables to reduce repeated data.
+Why do we use normalization?
+1. To remove duplicate data.
+2. To save storage space.
+3. To maintain data accuracy.
+4. To make updating data easier.
+5. To avoid data insertion and deletion problems.
+
+---Types of Normalization
+There are mainly five types of normalization:
+1. First Normal Form (1NF)
+Rule: Each column should contain only one value (atomic value). There should be no multiple values in a single cell.
+
+Example (Not in 1NF):
+Student Id:	Name:	Subjects
+1	         Ali	SQL, Java
+2	        Ahmed	Python, C++
+
+After 1NF:
+Student ID	Name	Subject
+1	        Ali	     SQL
+1	        Ali	     Java
+2	       Ahmed	Python
+2	       Ahmed	 C++
+Now each cell contains only one value.
+2. Second Normal Form (2NF)
+Rule:
+- Table must already be in 1NF.
+- Every non-key column must depend on the complete primary key, not just a part of it.
+Example:
+
+Suppose we have:
+Student ID	Course ID	Student Name	Course Name
+1	            C1	        Ali	           SQL
+2	            C2	       Ahmed	      Java
+Here, the combined primary key is Student ID + Course ID.
+
+But Student Name depends only on Student ID, and Course Name depends only on Course ID.
+
+Solution: Divide into separate tables:
+
+--Student Table:
+Student ID:	Student Name
+   1	         Ali
+   2	        Ahmed
+
+--Course Table
+Course ID	Course Name
+  C1	      SQL
+  C2	      Java
+
+--Enrollment Table:
+Student ID	Course ID
+   1	       C1
+   2	       C2
+3. Third Normal Form (3NF):
+Rule:
+- Table must already be in 2NF.
+- No non-key column should depend on another non-key column.
+In simple words, every non-key column should depend only on the primary key.
+
+Example (Not in 3NF):
+Student ID	Student Name	Dept ID:	Dept Name
+   1	        Ali         	D1	    Computer
+   2	       Ahmed	        D2	   Agriculture
+Here, Dept Name depends on Dept ID, not directly on Student ID.
+
+Solution: Divide into two tables.
+
+--Student Table
+Student ID	Student Name:	Dept ID
+  1         	Ali        	D1
+  2	            Ahmed	    D2
+--Department Table:
+Dept ID:	Dept Name
+ D1	        Computer
+ D2	        Agriculture
+
 
 
 
